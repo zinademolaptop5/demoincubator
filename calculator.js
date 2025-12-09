@@ -6,7 +6,7 @@ class Calculator {
     }
 
     clear() {
-        this.currentOperand = '0';
+        this.currentOperand = '';
         this.previousOperand = '';
         this.operation = undefined;
         this.shouldResetScreen = false;

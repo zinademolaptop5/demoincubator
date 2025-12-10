@@ -3,43 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
+    <title>Lunch Decider</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display">
-            <div class="previous-operand" id="previousOperand"></div>
-            <div class="current-operand" id="currentOperand">0</div>
+    <div class="container">
+        <h1>Where Should I Go for Lunch?</h1>
+        <p class="subtitle">Let us help you decide!</p>
+
+        <div class="filters">
+            <h2>What are you in the mood for?</h2>
+            <div class="filter-group">
+                <label>Cuisine Type:</label>
+                <select id="cuisine-filter">
+                    <option value="">Any</option>
+                    <option value="italian">Italian</option>
+                    <option value="mexican">Mexican</option>
+                    <option value="asian">Asian</option>
+                    <option value="american">American</option>
+                    <option value="cafe">Cafe</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Price Range:</label>
+                <select id="price-filter">
+                    <option value="">Any</option>
+                    <option value="$">$ (Budget)</option>
+                    <option value="$$">$$ (Moderate)</option>
+                    <option value="$$$">$$$ (Upscale)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Distance:</label>
+                <select id="distance-filter">
+                    <option value="">Any</option>
+                    <option value="near">Within 5 min walk</option>
+                    <option value="medium">Within 10 min walk</option>
+                    <option value="far">Within 15 min walk</option>
+                </select>
+            </div>
         </div>
 
-        <div class="buttons">
-            <button class="btn btn-function" data-action="clear">C</button>
-            <button class="btn btn-function" data-action="delete">DEL</button>
-            <button class="btn btn-function" data-action="percent">%</button>
-            <button class="btn btn-operator" data-operator="/">÷</button>
+        <button id="decide-btn" class="decide-button">Decide for Me!</button>
+        <button id="surprise-btn" class="surprise-button">Surprise Me!</button>
 
-            <button class="btn btn-number" data-number="7">7</button>
-            <button class="btn btn-number" data-number="8">8</button>
-            <button class="btn btn-number" data-number="9">9</button>
-            <button class="btn btn-operator" data-operator="*">×</button>
-
-            <button class="btn btn-number" data-number="4">4</button>
-            <button class="btn btn-number" data-number="5">5</button>
-            <button class="btn btn-number" data-number="6">6</button>
-            <button class="btn btn-operator" data-operator="-">−</button>
-
-            <button class="btn btn-number" data-number="1">1</button>
-            <button class="btn btn-number" data-number="2">2</button>
-            <button class="btn btn-number" data-number="3">3</button>
-            <button class="btn btn-operator" data-operator="+">+</button>
-
-            <button class="btn btn-number btn-zero" data-number="0">0</button>
-            <button class="btn btn-number" data-number=".">.</button>
-            <button class="btn btn-equals" data-action="equals">=</button>
+        <div id="result" class="result hidden">
+            <h2>You should go to:</h2>
+            <div class="restaurant-card">
+                <h3 id="restaurant-name"></h3>
+                <p id="restaurant-cuisine" class="cuisine"></p>
+                <p id="restaurant-price" class="price"></p>
+                <p id="restaurant-distance" class="distance"></p>
+                <p id="restaurant-description" class="description"></p>
+            </div>
         </div>
     </div>
 
-    <script src="calculator.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
